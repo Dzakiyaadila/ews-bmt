@@ -1,9 +1,10 @@
 
-export const DEFAULT_PARAMETERS = {
-  method: 'ratio',
-  normalMin: 120,
-  warningMin: 100,
-}
+import {
+  DEFAULT_PARAMETERS,
+  calculateMonitoring,
+} from '@/utils/liquidity'
+
+export { DEFAULT_PARAMETERS }
 
 const rawMonitoring = [
   {
@@ -62,51 +63,21 @@ const rawMonitoring = [
   },
 ]
 
-export const mockMonitoring = rawMonitoring.map((item) => {
-  const totalLiabilities =
-    item.savingsWithdrawal +
-    item.operationalExpenses +
-    item.otherLiabilities
-
-  const totalAvailableFunds =
-    item.cash + item.incomingInstallments
-
-  const predictedBalance =
-    totalAvailableFunds - totalLiabilities
-
-  const liquidityRatio =
-    totalLiabilities > 0
-      ? (item.cash / totalLiabilities) * 100
-      : null
-
-  let status = 'belum-dinilai'
-
-  if (liquidityRatio !== null) {
-    if (liquidityRatio >= DEFAULT_PARAMETERS.normalMin) {
-      status = 'normal'
-    } else if (
-      liquidityRatio >= DEFAULT_PARAMETERS.warningMin
-    ) {
-      status = 'waspada'
-    } else {
-      status = 'bahaya'
-    }
-  }
-
-  return {
+export const mockMonitoring = rawMonitoring.map(
+  (item) => ({
     ...item,
-    totalAvailableFunds,
-    totalLiabilities,
-    predictedBalance,
-    liquidityRatio,
-    status,
-    parameters: { ...DEFAULT_PARAMETERS },
-  }
-})
+    ...calculateMonitoring(
+      item,
+      DEFAULT_PARAMETERS
+    ),
+  })
+)
 
 export function getMonitoringRecords() {
   try {
-    const stored = localStorage.getItem('ews_bmt_monitoring')
+    const stored = localStorage.getItem(
+      'ews_bmt_monitoring'
+    )
 
     if (stored !== null) {
       const parsed = JSON.parse(stored)
@@ -116,7 +87,10 @@ export function getMonitoringRecords() {
       }
     }
   } catch (error) {
-    console.warn('Gagal membaca data pemantauan:', error)
+    console.warn(
+      'Gagal membaca data pemantauan:',
+      error
+    )
   }
 
   return mockMonitoring

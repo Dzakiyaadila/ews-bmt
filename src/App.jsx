@@ -11,6 +11,7 @@ import {
 import AppLayout from '@/components/layout/AppLayout'
 import LoginPage from '@/pages/LoginPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
+import SettingsPage from '@/pages/SettingsPage'
 
 const SESSION_KEY = 'ews_bmt_demo_session'
 
@@ -142,12 +143,7 @@ export default function App() {
           {/* Parameter settings */}
           <Route
             path="/settings"
-            element={
-              <PlaceholderPage
-                title="Pengaturan Parameter"
-                description="Kelola batas klasifikasi status likuiditas BMT."
-              />
-            }
+            element={<SettingsPage />}
           />
 
         </Route>
