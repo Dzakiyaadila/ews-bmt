@@ -1,4 +1,4 @@
-
+import DashboardPage from '@/pages/DashboardPage'
 import { useState } from 'react'
 
 import {
@@ -81,12 +81,7 @@ export default function App() {
           {/* Dashboard */}
           <Route
             path="/dashboard"
-            element={
-              <PlaceholderPage
-                title="Dashboard"
-                description="Ringkasan kondisi likuiditas BMT Anda."
-              />
-            }
+            element={<DashboardPage />}
           />
 
           {/* Input monitoring */}
