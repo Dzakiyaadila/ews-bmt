@@ -1,6 +1,4 @@
-
 import {
-  ShieldCheck,
   LayoutDashboard,
   ClipboardPlus,
   History,
@@ -9,6 +7,8 @@ import {
   LogOut,
   X,
 } from 'lucide-react'
+
+import BrandLogo from '@/components/common/BrandLogo'
 
 import { NavLink, useLocation } from 'react-router-dom'
 
@@ -93,9 +93,9 @@ export default function Sidebar({
       >
         {/* Brand */}
         <div className="flex h-24 items-center gap-3 px-5">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
-            <ShieldCheck className="size-6" />
-          </div>
+          <div className="flex size-11 shrink-0 items-center justify-center">
+            <BrandLogo className="size-10" />
+            </div>
 
           <div className="min-w-0">
             <h1 className="text-sm font-bold text-primary">
