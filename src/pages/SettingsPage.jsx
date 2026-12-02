@@ -1,3 +1,4 @@
+import { useOrganizationData } from '@/hooks/useOrganizationData'
 
 import { useState } from 'react'
 
@@ -22,10 +23,7 @@ import {
   validateParameters,
 } from '@/utils/liquidity'
 
-import {
-  getParameters,
-  saveParameters,
-} from '@/services/parameterService'
+
 
 import {
   formatCurrency,
@@ -305,8 +303,8 @@ function ClassificationPreview({
 }
 
 export default function SettingsPage() {
-  const [savedParameters, setSavedParameters] =
-    useState(getParameters)
+  const { parameters: savedParameters, saveParameters, canEditParameters } = useOrganizationData()
+  const [isSaving, setIsSaving] = useState(false)
 
   const [draft, setDraft] = useState(
     () => ({ ...savedParameters })
@@ -366,17 +364,16 @@ export default function SettingsPage() {
     toast.info('Perubahan dibatalkan.')
   }
 
-  function handleSave(event) {
+  async function handleSave(event) {
     event.preventDefault()
 
-    if (!validation.isValid || !hasChanges) {
+    if (!canEditParameters || isSaving || !validation.isValid || !hasChanges) {
       return
     }
 
+    setIsSaving(true)
     try {
-      const result = saveParameters(draft)
-
-      setSavedParameters(result)
+      const result = await saveParameters(draft)
       setDraft({ ...result })
 
       toast.success(
@@ -394,6 +391,8 @@ export default function SettingsPage() {
             'Silakan periksa konfigurasi dan coba kembali.',
         }
       )
+    } finally {
+      setIsSaving(false)
     }
   }
 
@@ -629,13 +628,13 @@ export default function SettingsPage() {
             <Button
               type="submit"
               disabled={
-                !hasChanges ||
+                !canEditParameters || isSaving || !hasChanges ||
                 !validation.isValid
               }
               className="gap-2 px-5"
             >
               <Save className="size-4" />
-              Simpan
+              {isSaving ? 'Menyimpan...' : 'Simpan'}
             </Button>
 
           </div>

@@ -1,5 +1,3 @@
-
-// import { useState } from 'react'
 import {
   Mail,
   LockKeyhole,
@@ -15,63 +13,55 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import BrandLogo from '@/components/common/BrandLogo'
 import { useEffect, useState } from 'react'
+import { useAuth } from '@/hooks/useAuth'
 
-const DEMO_EMAIL = 'admin@demo.com'
-const DEMO_PASSWORD = 'demo123'
+import {
+  getAuthErrorMessage,
+} from '@/services/authService'
 
-export default function LoginPage({ onLogin }) {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
-  const [error, setError] = useState('')
+
+export default function LoginPage() {
+  const { login, authError } = useAuth()
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [showPassword, setShowPassword] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState('')
 
 
   useEffect(() => {
     document.title = 'Masuk | EWS Likuiditas BMT'
 }, [])
-  function handleDemoAccount() {
-    setEmail(DEMO_EMAIL)
-    setPassword(DEMO_PASSWORD)
-    setError('')
-  }
 
-  async function handleSubmit(event) {
+
+    async function handleSubmit(event) {
     event.preventDefault()
 
-    if (isLoading) return
-
     setError('')
 
-    if (!email.trim() || !password.trim()) {
-      setError('Email dan password wajib diisi.')
-      return
+    if (!email.trim() || !password) {
+        setError(
+        'Email dan password wajib diisi.'
+        )
+        return
     }
 
     setIsLoading(true)
 
     try {
-      // Simulasi proses autentikasi
-      await new Promise((resolve) => {
-        setTimeout(resolve, 600)
-      })
-
-      const isValid =
-        email.trim().toLowerCase() === DEMO_EMAIL &&
-        password === DEMO_PASSWORD
-
-      if (!isValid) {
-        setError('Email atau password yang Anda masukkan salah.')
-        return
-      }
-
-      onLogin(DEMO_EMAIL)
-    } catch {
-      setError('Terjadi kesalahan. Silakan coba kembali.')
+        await login(
+        email.trim(),
+        password
+        )
+    } catch (error) {
+        setError(
+        getAuthErrorMessage(error)
+        )
     } finally {
-      setIsLoading(false)
+        setIsLoading(false)
     }
-  }
+}
+
 
   return (
     <main
@@ -302,7 +292,7 @@ export default function LoginPage({ onLogin }) {
             </div>
 
             {/* Error message */}
-            {error && (
+            {(error || authError) && (
               <div
                 role="alert"
                 className="
@@ -313,7 +303,7 @@ export default function LoginPage({ onLogin }) {
                 "
               >
                 <AlertCircle className="mt-0.5 size-4 shrink-0" />
-                <p>{error}</p>
+                <p>{error || authError}</p>
               </div>
             )}
 
@@ -339,7 +329,7 @@ export default function LoginPage({ onLogin }) {
             </Button>
           </form>
 
-          {/* Prototype account helper */}
+          {/* Account information */}
           <div className="mt-6 border-t border-slate-100 pt-5">
 
             <div className="flex items-start gap-2">
@@ -347,25 +337,9 @@ export default function LoginPage({ onLogin }) {
 
               <p className="text-xs leading-relaxed text-slate-500">
                 Aplikasi ini masih dalam mode prototype.
-                Gunakan akun demo untuk mencoba aplikasi.
+                Gunakan akun yang telah terdaftar.
               </p>
             </div>
-
-            <button
-              type="button"
-              onClick={handleDemoAccount}
-              disabled={isLoading}
-              className="
-                mt-3 w-full rounded-lg
-                border border-green-200
-                bg-green-50 px-4 py-2.5
-                text-xs font-semibold text-green-700
-                transition-colors hover:bg-green-100
-                disabled:opacity-50
-              "
-            >
-              Gunakan Akun Demo
-            </button>
 
           </div>
         </section>

@@ -1,3 +1,4 @@
+import { useOrganizationData } from '@/hooks/useOrganizationData'
 
 import { Link, useParams } from 'react-router-dom'
 
@@ -17,9 +18,7 @@ import {
 
 import StatusBadge from '@/components/common/StatusBadge'
 
-import {
-  getMonitoringById,
-} from '@/services/monitoringService'
+
 
 import {
   formatCurrency,
@@ -138,7 +137,8 @@ function NotFoundMonitoring() {
 export default function MonitoringDetailPage() {
   const { id } = useParams()
 
-  const record = getMonitoringById(id)
+  const { records } = useOrganizationData()
+  const record = records.find(item => item.id === id)
 
   if (!record) {
     return <NotFoundMonitoring />

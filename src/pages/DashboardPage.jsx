@@ -1,3 +1,4 @@
+import { useOrganizationData } from '@/hooks/useOrganizationData'
 
 import { Link } from 'react-router-dom'
 
@@ -27,9 +28,7 @@ import {
 import StatCard from '@/components/common/StatCard'
 import StatusBadge from '@/components/common/StatusBadge'
 
-import {
-  getMonitoringRecords,
-} from '@/data/mockMonitoring'
+
 
 import {
   formatCurrency,
@@ -444,7 +443,8 @@ function RecentHistory({ records }) {
 
 
 export default function DashboardPage() {
-  const records = [...getMonitoringRecords()].sort(
+  const { records: cloudRecords } = useOrganizationData()
+  const records = [...cloudRecords].sort(
     (a, b) =>
       b.date.localeCompare(a.date) ||
       (b.createdAt || '').localeCompare(

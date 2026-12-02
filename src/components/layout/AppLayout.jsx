@@ -1,3 +1,5 @@
+import OrganizationDataProvider from '@/contexts/OrganizationDataProvider'
+import { useAuth } from '@/hooks/useAuth'
 
 import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
@@ -7,6 +9,7 @@ import Sidebar from './Sidebar'
 import Header from './Header'
 
 export default function AppLayout({ email, onLogout }) {
+  const { user, organizationId } = useAuth()
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const logoutDialogRef = useRef(null)
@@ -51,7 +54,7 @@ export default function AppLayout({ email, onLogout }) {
         <main className="mx-auto min-w-0 max-w-[1600px] p-4 md:p-8">
 
           {/* Dynamic page content */}
-          <Outlet />
+          <OrganizationDataProvider key={`${user.uid}:${organizationId}`}><Outlet /></OrganizationDataProvider>
 
         </main>
       </div>

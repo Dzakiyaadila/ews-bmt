@@ -1,3 +1,4 @@
+import { useOrganizationData } from '@/hooks/useOrganizationData'
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -38,9 +39,7 @@ import { Label } from '@/components/ui/label'
 import StatCard from '@/components/common/StatCard'
 import StatusBadge from '@/components/common/StatusBadge'
 
-import {
-  getMonitoringRecords,
-} from '@/data/mockMonitoring'
+
 
 import {
   getPresetDateRange,
@@ -814,9 +813,7 @@ function EmptyTrends({
 }
 
 export default function TrendsPage() {
-  const [records] = useState(
-    getMonitoringRecords
-  )
+  const { records } = useOrganizationData()
 
   const [period, setPeriod] = useState('all')
 

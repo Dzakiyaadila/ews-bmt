@@ -1,3 +1,4 @@
+import { useOrganizationData } from '@/hooks/useOrganizationData'
 
 import { useRef, useState } from 'react'
 
@@ -24,9 +25,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import StatusBadge from '@/components/common/StatusBadge'
 
-import {
-  saveMonitoring,
-} from '@/services/monitoringService'
+
 
 import {
   formatCurrency,
@@ -90,6 +89,7 @@ function ResultRow({
 }
 
 export default function MonitoringResultPage() {
+  const { saveMonitoring, canCreateMonitoring } = useOrganizationData()
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -131,14 +131,15 @@ export default function MonitoringResultPage() {
     })
   }
 
-  function handleSave() {
+  async function handleSave() {
+    if (!canCreateMonitoring) { toast.error('Anda tidak memiliki izin menyimpan pemantauan.'); return }
     if (savingRef.current) return
 
     savingRef.current = true
     setIsSaving(true)
 
     try {
-      saveMonitoring(preview)
+      await saveMonitoring(preview)
 
       toast.success(
         'Pemantauan berhasil disimpan.',

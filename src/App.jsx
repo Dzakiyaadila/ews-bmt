@@ -1,5 +1,3 @@
-import DashboardPage from '@/pages/DashboardPage'
-import { lazy, Suspense, useState } from 'react'
 
 import {
   HashRouter,
@@ -8,88 +6,133 @@ import {
   Navigate,
 } from 'react-router-dom'
 
+import {
+  LoaderCircle,
+} from 'lucide-react'
+
+import {
+  toast,
+} from 'sonner'
+
+import AppLayout from '@/components/layout/AppLayout'
+
+import LoginPage from '@/pages/LoginPage'
+import DashboardPage from '@/pages/DashboardPage'
 import SettingsPage from '@/pages/SettingsPage'
 import MonitoringInputPage from '@/pages/MonitoringInputPage'
 import MonitoringResultPage from '@/pages/MonitoringResultPage'
 import MonitoringHistoryPage from '@/pages/MonitoringHistoryPage'
 import MonitoringDetailPage from '@/pages/MonitoringDetailPage'
 import TrendsPage from '@/pages/TrendsPage'
-import LoginPage from '@/pages/LoginPage'
-import AppLayout from '@/components/layout/AppLayout'
 
-const SESSION_KEY = 'ews_bmt_demo_session'
+import {
+  useAuth,
+} from '@/hooks/useAuth'
 
-function getSession() {
-  try {
-    return sessionStorage.getItem(SESSION_KEY) || ''
-  } catch {
-    return ''
-  }
+function AuthLoadingScreen() {
+  return (
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-slate-50">
+
+      <div className="flex size-16 items-center justify-center rounded-2xl border border-green-100 bg-green-50">
+
+        <LoaderCircle className="size-8 animate-spin text-primary" />
+
+      </div>
+
+      <p className="text-base font-semibold text-slate-900">
+        EWS Likuiditas BMT
+      </p>
+
+      <p className="text-sm text-slate-500">
+        Memeriksa sesi pengguna...
+      </p>
+
+    </div>
+  )
 }
 
 export default function App() {
-  const [email, setEmail] = useState(getSession)
+  const {
+    user,
+    loading,
+    isAuthenticated,
+    logout,
+  } = useAuth()
 
-  const isAuthenticated = Boolean(email)
+  async function handleLogout() {
+    try {
+      await logout()
 
-  function handleLogin(userEmail) {
-    sessionStorage.setItem(SESSION_KEY, userEmail)
-    setEmail(userEmail)
+      toast.success(
+        'Anda berhasil keluar.'
+      )
+    } catch {
+      toast.error(
+        'Gagal keluar. Silakan coba kembali.'
+      )
+    }
   }
 
-  function handleLogout() {
-    sessionStorage.removeItem(SESSION_KEY)
-    setEmail('')
+  if (loading) {
+    return <AuthLoadingScreen />
   }
 
   return (
     <HashRouter>
+
       <Routes>
 
-        {/* Default route */}
         <Route
           path="/"
           element={
             <Navigate
-              to={isAuthenticated ? '/dashboard' : '/login'}
+              to={
+                isAuthenticated
+                  ? '/dashboard'
+                  : '/login'
+              }
               replace
             />
           }
         />
 
-        {/* Public route */}
         <Route
           path="/login"
           element={
-            isAuthenticated ? (
-              <Navigate to="/dashboard" replace />
-            ) : (
-              <LoginPage onLogin={handleLogin} />
-            )
+            isAuthenticated
+              ? (
+                <Navigate
+                  to="/dashboard"
+                  replace
+                />
+              )
+              : <LoginPage />
           }
         />
 
-        {/* Protected application layout */}
         <Route
           element={
-            isAuthenticated ? (
-              <AppLayout
-                email={email}
-                onLogout={handleLogout}
-              />
-            ) : (
-              <Navigate to="/login" replace />
-            )
+            isAuthenticated
+              ? (
+                <AppLayout
+                  email={user?.email}
+                  onLogout={handleLogout}
+                />
+              )
+              : (
+                <Navigate
+                  to="/login"
+                  replace
+                />
+              )
           }
         >
 
-          {/* Dashboard */}
           <Route
             path="/dashboard"
             element={<DashboardPage />}
           />
 
-          {/* Input monitoring */}
           <Route
             path="/monitoring/new"
             element={<MonitoringInputPage />}
@@ -110,13 +153,11 @@ export default function App() {
             element={<MonitoringDetailPage />}
           />
 
-          {/* Liquidity trends */}
           <Route
             path="/trends"
             element={<TrendsPage />}
           />
 
-          {/* Parameter settings */}
           <Route
             path="/settings"
             element={<SettingsPage />}
@@ -124,18 +165,22 @@ export default function App() {
 
         </Route>
 
-        {/* Unknown route */}
         <Route
           path="*"
           element={
             <Navigate
-              to={isAuthenticated ? '/dashboard' : '/login'}
+              to={
+                isAuthenticated
+                  ? '/dashboard'
+                  : '/login'
+              }
               replace
             />
           }
         />
 
       </Routes>
+
     </HashRouter>
   )
 }

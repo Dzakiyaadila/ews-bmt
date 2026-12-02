@@ -1,3 +1,4 @@
+import { useOrganizationData } from '@/hooks/useOrganizationData'
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -19,9 +20,7 @@ import { Label } from '@/components/ui/label'
 
 import StatusBadge from '@/components/common/StatusBadge'
 
-import {
-  getMonitoringRecords,
-} from '@/data/mockMonitoring'
+
 
 import {
   filterMonitoringRecords,
@@ -90,9 +89,7 @@ function EmptyHistory({ hasRecords, onReset }) {
 }
 
 export default function MonitoringHistoryPage() {
-  const [records] = useState(
-    getMonitoringRecords
-  )
+  const { records } = useOrganizationData()
 
   const [filters, setFilters] = useState({
     ...INITIAL_FILTERS,

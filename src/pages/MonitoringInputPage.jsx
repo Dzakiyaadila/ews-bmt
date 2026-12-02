@@ -1,3 +1,4 @@
+import { useOrganizationData } from '@/hooks/useOrganizationData'
 
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -27,9 +28,7 @@ import {
   createMonitoringPreview,
 } from '@/services/monitoringService'
 
-import {
-  getParameters,
-} from '@/services/parameterService'
+
 
 import {
   formatCurrency,
@@ -60,7 +59,7 @@ export default function MonitoringInputPage() {
 
   const [errors, setErrors] = useState({})
 
-  const [parameters] = useState(getParameters)
+  const { parameters, canCreateMonitoring } = useOrganizationData()
 
   const isRatio = parameters.method === 'ratio'
 
@@ -102,6 +101,7 @@ export default function MonitoringInputPage() {
 
   function handleSubmit(event) {
     event.preventDefault()
+    if (!canCreateMonitoring) { toast.error('Anda tidak memiliki izin membuat pemantauan.'); return }
 
     const validation =
       validateMonitoringInput(form)
