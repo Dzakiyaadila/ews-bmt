@@ -7,19 +7,31 @@ export default function OrganizationDataProvider({ children }) {
   const { organizationId, user, profile } = useAuth()
   const [parameters, setParameters] = useState(null)
   const [records, setRecords] = useState(null)
-  const [error, setError] = useState('')
+  const [parameterError, setParameterError] = useState('')
+  const [monitoringError, setMonitoringError] = useState('')
+  const error = parameterError || monitoringError
   const [slow, setSlow] = useState(false)
   useEffect(() => {
-    const fail = (err) => setError(err.message || 'Database tidak dapat diakses.')
+    let active = true
+    const message = err => err.message || 'Database tidak dapat diakses.'
     const a = subscribeParameters(organizationId, data => {
+      if (!active) return
       setParameters(data)
-      setError('')
-    }, fail)
+      setParameterError('')
+    }, err => {
+      if (active) setParameterError(message(err))
+    })
     const b = subscribeMonitoring(organizationId, data => {
+      if (!active) return
       setRecords(data)
-    }, fail)
-    const timer = setTimeout(() => setSlow(true), 10000)
-    return () => { a(); b(); clearTimeout(timer) }
+      setMonitoringError('')
+    }, err => {
+      if (active) setMonitoringError(message(err))
+    })
+    const timer = setTimeout(() => {
+      if (active) setSlow(true)
+    }, 10000)
+    return () => { active = false; a(); b(); clearTimeout(timer) }
   }, [organizationId])
   if (error || !parameters || !records) {
     return <div className="rounded-xl border bg-white p-6 text-sm" role="status">

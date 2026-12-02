@@ -22,9 +22,8 @@ service cloud.firestore {
     }
     function validRatio(d) {
       return d.totalLiabilities == 0 ? d.liquidityRatio == null :
-        d.liquidityRatio is number && d.liquidityRatio >= 0 &&
-        d.liquidityRatio >= (d.cash * 1.0 / d.totalLiabilities) * 100.0 * 0.9999999999 &&
-        d.liquidityRatio <= (d.cash * 1.0 / d.totalLiabilities) * 100.0 * 1.0000000001;
+        d.liquidityRatio is number &&
+        d.liquidityRatio == (d.cash * 1.0 / d.totalLiabilities) * 100.0;
     }
     function validStatus(d) {
       return d.assessmentValue == (d.parameters.method == 'ratio' ? d.liquidityRatio : d.predictedBalance) &&
@@ -34,12 +33,12 @@ service cloud.firestore {
     }
     function validMonitoring(d, org) {
       return d.keys().hasOnly(['date','cash','incomingInstallments','savingsWithdrawal','operationalExpenses','otherLiabilities','totalLiabilities','totalAvailableFunds','predictedBalance','liquidityRatio','assessmentValue','status','parameters','createdAt','createdBy']) &&
-        d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        d.date is string && d.date.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$') &&
         amount(d.cash) && amount(d.incomingInstallments) && amount(d.savingsWithdrawal) && amount(d.operationalExpenses) && amount(d.otherLiabilities) &&
         amount(d.totalLiabilities) && amount(d.totalAvailableFunds) &&
         d.totalLiabilities == d.savingsWithdrawal + d.operationalExpenses + d.otherLiabilities &&
         d.totalAvailableFunds == d.cash + d.incomingInstallments &&
-        d.predictedBalance == d.totalAvailableFunds - d.totalLiabilities &&
+        d.predictedBalance is int && d.predictedBalance == d.totalAvailableFunds - d.totalLiabilities &&
         d.parameters is map && sameParameters(d.parameters, org) && validRatio(d) && validStatus(d) &&
         d.createdAt == request.time && d.createdBy == request.auth.uid;
     }

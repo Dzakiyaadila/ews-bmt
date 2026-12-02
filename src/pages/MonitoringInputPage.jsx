@@ -389,7 +389,7 @@ export default function MonitoringInputPage() {
           <section className="rounded-xl border border-green-100 bg-green-50/60 p-5">
 
             <h2 className="text-sm font-semibold text-green-800">
-              Mode Prototype
+              EWS Likuiditas BMT
             </h2>
 
             <p className="mt-2 text-xs leading-relaxed text-green-700">

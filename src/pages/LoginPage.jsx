@@ -336,7 +336,7 @@ export default function LoginPage() {
               <Info className="mt-0.5 size-4 shrink-0 text-slate-400" />
 
               <p className="text-xs leading-relaxed text-slate-500">
-                Aplikasi ini masih dalam mode prototype.
+                Sistem Informasi EWS Likuiditas BMT.
                 Gunakan akun yang telah terdaftar.
               </p>
             </div>
