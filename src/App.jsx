@@ -12,6 +12,8 @@ import AppLayout from '@/components/layout/AppLayout'
 import LoginPage from '@/pages/LoginPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import SettingsPage from '@/pages/SettingsPage'
+import MonitoringInputPage from '@/pages/MonitoringInputPage'
+import MonitoringResultPage from '@/pages/MonitoringResultPage'
 
 const SESSION_KEY = 'ews_bmt_demo_session'
 
@@ -88,24 +90,13 @@ export default function App() {
           {/* Input monitoring */}
           <Route
             path="/monitoring/new"
-            element={
-              <PlaceholderPage
-                title="Input Pemantauan"
-                description="Masukkan data keuangan untuk mengetahui kondisi likuiditas BMT."
-              />
-            }
+            element={<MonitoringInputPage />}
           />
 
-          {/* Calculation result */}
           <Route
             path="/monitoring/result"
-            element={
-              <PlaceholderPage
-                title="Hasil Perhitungan"
-                description="Lihat hasil analisis dan status likuiditas."
-              />
-            }
-          />
+            element={<MonitoringResultPage />}
+/>
 
           {/* Monitoring history */}
           <Route

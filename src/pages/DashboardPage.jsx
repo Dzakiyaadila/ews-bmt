@@ -304,6 +304,12 @@ function LatestMonitoring({ record }) {
         </p>
 
         <StatusBadge status={record.status} />
+        <p className="mt-2 text-xs text-muted-foreground">
+        Metode penilaian:{' '}
+        {record.parameters?.method === 'nominal'
+            ? 'Nominal Saldo Prediksi'
+            : 'Rasio Likuiditas'}
+        </p>
 
       </div>
 
@@ -436,12 +442,28 @@ function RecentHistory({ records }) {
   )
 }
 
+
 export default function DashboardPage() {
   const records = [...getMonitoringRecords()].sort(
-    (a, b) => b.date.localeCompare(a.date)
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      (b.createdAt || '').localeCompare(
+        a.createdAt || ''
+      )
   )
 
   const latest = records[0]
+
+  const isNominal =
+    latest?.parameters?.method === 'nominal'
+
+  const assessmentDescription = isNominal
+    ? `Saldo prediksi ${formatCurrency(
+        latest.predictedBalance
+      )}`
+    : `Rasio likuiditas ${formatPercentage(
+        latest?.liquidityRatio
+      )}`
 
   const chartData = records
     .slice(0, 6)
@@ -454,6 +476,7 @@ export default function DashboardPage() {
           ? null
           : Number(record.liquidityRatio.toFixed(2)),
     }))
+
 
   return (
     <div className="space-y-6">
@@ -518,12 +541,12 @@ export default function DashboardPage() {
             />
 
             <StatCard
-              title="Status Likuiditas"
-              icon={ShieldCheck}
-              description={`Rasio likuiditas ${formatPercentage(latest.liquidityRatio)}`}
-            >
-              <StatusBadge status={latest.status} />
-            </StatCard>
+                title="Status Likuiditas"
+                icon={ShieldCheck}
+                description={assessmentDescription}
+                >
+                <StatusBadge status={latest.status} />
+                </StatCard>
 
           </section>
 
