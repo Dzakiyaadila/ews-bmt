@@ -1,4 +1,3 @@
-
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -8,13 +7,18 @@ import '@fontsource/inter/600.css'
 import '@fontsource/inter/700.css'
 
 import './index.css'
+
 import App from './App.jsx'
+import ErrorBoundary from '@/components/common/ErrorBoundary'
 
 import { Toaster } from 'sonner'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
 
     <Toaster
       position="top-right"
@@ -22,5 +26,6 @@ createRoot(document.getElementById('root')).render(
       closeButton
       duration={3000}
     />
+
   </StrictMode>,
 )

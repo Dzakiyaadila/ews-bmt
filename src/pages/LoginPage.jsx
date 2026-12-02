@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+// import { useState } from 'react'
 import {
   Mail,
   LockKeyhole,
@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import BrandLogo from '@/components/common/BrandLogo'
+import { useEffect, useState } from 'react'
 
 const DEMO_EMAIL = 'admin@demo.com'
 const DEMO_PASSWORD = 'demo123'
@@ -25,6 +26,10 @@ export default function LoginPage({ onLogin }) {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
+
+  useEffect(() => {
+    document.title = 'Masuk | EWS Likuiditas BMT'
+}, [])
   function handleDemoAccount() {
     setEmail(DEMO_EMAIL)
     setPassword(DEMO_PASSWORD)
