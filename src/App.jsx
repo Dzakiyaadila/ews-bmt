@@ -10,12 +10,12 @@ import {
 
 import AppLayout from '@/components/layout/AppLayout'
 import LoginPage from '@/pages/LoginPage'
-import PlaceholderPage from '@/pages/PlaceholderPage'
 import SettingsPage from '@/pages/SettingsPage'
 import MonitoringInputPage from '@/pages/MonitoringInputPage'
 import MonitoringResultPage from '@/pages/MonitoringResultPage'
 import MonitoringHistoryPage from '@/pages/MonitoringHistoryPage'
 import MonitoringDetailPage from '@/pages/MonitoringDetailPage'
+import TrendsPage from '@/pages/TrendsPage'
 
 const SESSION_KEY = 'ews_bmt_demo_session'
 
@@ -113,12 +113,7 @@ export default function App() {
           {/* Liquidity trends */}
           <Route
             path="/trends"
-            element={
-              <PlaceholderPage
-                title="Tren Likuiditas"
-                description="Pantau perubahan kondisi likuiditas dari waktu ke waktu."
-              />
-            }
+            element={<TrendsPage />}
           />
 
           {/* Parameter settings */}
