@@ -14,6 +14,8 @@ import PlaceholderPage from '@/pages/PlaceholderPage'
 import SettingsPage from '@/pages/SettingsPage'
 import MonitoringInputPage from '@/pages/MonitoringInputPage'
 import MonitoringResultPage from '@/pages/MonitoringResultPage'
+import MonitoringHistoryPage from '@/pages/MonitoringHistoryPage'
+import MonitoringDetailPage from '@/pages/MonitoringDetailPage'
 
 const SESSION_KEY = 'ews_bmt_demo_session'
 
@@ -98,26 +100,14 @@ export default function App() {
             element={<MonitoringResultPage />}
 />
 
-          {/* Monitoring history */}
           <Route
             path="/monitoring/history"
-            element={
-              <PlaceholderPage
-                title="Riwayat Pemantauan"
-                description="Lihat seluruh catatan pemantauan likuiditas."
-              />
-            }
+            element={<MonitoringHistoryPage />}
           />
 
-          {/* Monitoring detail */}
           <Route
             path="/monitoring/:id"
-            element={
-              <PlaceholderPage
-                title="Detail Pemantauan"
-                description="Rincian data dan hasil perhitungan likuiditas."
-              />
-            }
+            element={<MonitoringDetailPage />}
           />
 
           {/* Liquidity trends */}
