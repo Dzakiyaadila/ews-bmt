@@ -1,21 +1,21 @@
 import DashboardPage from '@/pages/DashboardPage'
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   Navigate,
 } from 'react-router-dom'
 
-import AppLayout from '@/components/layout/AppLayout'
-import LoginPage from '@/pages/LoginPage'
 import SettingsPage from '@/pages/SettingsPage'
 import MonitoringInputPage from '@/pages/MonitoringInputPage'
 import MonitoringResultPage from '@/pages/MonitoringResultPage'
 import MonitoringHistoryPage from '@/pages/MonitoringHistoryPage'
 import MonitoringDetailPage from '@/pages/MonitoringDetailPage'
 import TrendsPage from '@/pages/TrendsPage'
+import LoginPage from '@/pages/LoginPage'
+import AppLayout from '@/components/layout/AppLayout'
 
 const SESSION_KEY = 'ews_bmt_demo_session'
 
@@ -43,7 +43,7 @@ export default function App() {
   }
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
 
         {/* Default route */}
@@ -98,7 +98,7 @@ export default function App() {
           <Route
             path="/monitoring/result"
             element={<MonitoringResultPage />}
-/>
+          />
 
           <Route
             path="/monitoring/history"
@@ -136,6 +136,6 @@ export default function App() {
         />
 
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
