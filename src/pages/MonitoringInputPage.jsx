@@ -385,7 +385,7 @@ export default function MonitoringInputPage() {
 
           </section>
 
-          {/* Demo helper */}
+          {/* Example input helper */}
           <section className="rounded-xl border border-green-100 bg-green-50/60 p-5">
 
             <h2 className="text-sm font-semibold text-green-800">
@@ -393,8 +393,8 @@ export default function MonitoringInputPage() {
             </h2>
 
             <p className="mt-2 text-xs leading-relaxed text-green-700">
-              Gunakan data simulasi untuk mencoba
-              proses perhitungan likuiditas.
+              Isi contoh untuk mempelajari perhitungan.
+              Jangan simpan angka contoh sebagai data keuangan BMT.
             </p>
 
             <Button
@@ -403,7 +403,7 @@ export default function MonitoringInputPage() {
               onClick={handleDemoData}
               className="mt-4 w-full border-green-200 bg-white text-green-700"
             >
-              Gunakan Data Demo
+              Isi Contoh Data
             </Button>
 
           </section>

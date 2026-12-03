@@ -499,15 +499,14 @@ export default function DashboardPage() {
 
       </div>
 
-      {/* Simulation notice */}
+      {/* Monitoring notice */}
       <div className="flex items-start gap-2.5 rounded-lg border border-green-100 bg-green-50/70 px-4 py-3">
 
         <Info className="mt-0.5 size-4 shrink-0 text-primary" />
 
         <p className="text-xs leading-relaxed text-green-800">
-          Mode prototype. Data keuangan dan parameter
-          klasifikasi yang ditampilkan merupakan simulasi
-          untuk kebutuhan demonstrasi.
+          Data ditampilkan berdasarkan catatan pemantauan yang tersimpan.
+          Hasil penilaian perlu ditinjau sesuai kebijakan likuiditas BMT.
         </p>
 
       </div>
@@ -573,7 +572,7 @@ export default function DashboardPage() {
         </span>
 
         <span>
-          Prototype v1.0
+          Versi 1.0
         </span>
 
       </footer>

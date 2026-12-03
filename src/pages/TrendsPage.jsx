@@ -906,10 +906,9 @@ export default function TrendsPage() {
         <Info className="mt-0.5 size-4 shrink-0 text-primary" />
 
         <p className="text-xs leading-relaxed text-green-800">
-          Grafik menggunakan data historis yang
-          tersimpan. Analisis ini merupakan
-          simulasi prototype, bukan prediksi
-          kondisi likuiditas masa depan.
+          Grafik menggunakan data historis yang tersimpan.
+          Analisis ini menggambarkan tren historis, bukan
+          prediksi kondisi likuiditas masa depan.
         </p>
 
       </div>

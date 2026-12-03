@@ -454,8 +454,8 @@ export default function MonitoringDetailPage() {
               )}
 
               <p>
-                Rumus yang digunakan merupakan
-                metode simulasi prototype.
+                Rumus perhitungan perlu divalidasi oleh BMT sebelum
+                digunakan untuk pengambilan keputusan operasional.
               </p>
 
             </div>
@@ -509,7 +509,7 @@ export default function MonitoringDetailPage() {
                       ).format(
                         new Date(record.createdAt)
                       ) + ' WIB'
-                    : 'Data simulasi awal'}
+                    : 'Waktu penyimpanan tidak tersedia'}
                 </p>
               </div>
 

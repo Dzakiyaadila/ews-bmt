@@ -164,7 +164,7 @@ export default function Sidebar({
                 Pengguna BMT
               </p>
               <p className="truncate text-xs text-muted-foreground">
-                {email || 'Akun demo'}
+                {email || 'Pengguna BMT'}
               </p>
             </div>
           </div>

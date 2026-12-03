@@ -411,15 +411,15 @@ export default function SettingsPage() {
         </p>
       </div>
 
-      {/* Prototype notice */}
+      {/* Parameter notice */}
       <div className="flex items-start gap-2.5 rounded-lg border border-green-100 bg-green-50/70 px-4 py-3">
 
         <Info className="mt-0.5 size-4 shrink-0 text-primary" />
 
         <p className="text-xs leading-relaxed text-green-800">
-          Parameter pada aplikasi ini merupakan
-          konfigurasi simulasi untuk demonstrasi.
-          Bukan standar resmi penilaian likuiditas BMT.
+          Batas status dapat disesuaikan dengan kebijakan BMT.
+          Pastikan parameter telah disetujui sebelum digunakan
+          untuk pemantauan operasional.
         </p>
 
       </div>

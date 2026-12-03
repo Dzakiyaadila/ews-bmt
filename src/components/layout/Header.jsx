@@ -60,7 +60,7 @@ export default function Header({ onMenuClick }) {
         </div>
       </div>
 
-      {/* Prototype indicator */}
+      {/* Application indicator */}
       <div className="flex shrink-0 items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1.5">
         <span className="size-2 rounded-full bg-primary" />
         <span className="text-xs font-medium text-green-700">
